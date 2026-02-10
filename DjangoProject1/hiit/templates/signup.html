@@ -1,0 +1,199 @@
+{% extends "master.html" %}
+{% block title %} signup{% endblock %}
+{% block styles %}
+    <style>
+        body{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        header{
+            width: 100%;
+            height: max-content;
+            margin: 0;
+            padding: 0;
+        }
+        nav{
+            width: 100%;
+            height: fit-content;
+            background-color: green;
+            display: flex;
+            justify-content: space-between;
+            margin: 0;
+            padding: 0;
+        }
+        nav a{
+            color: white;
+            font-size: 1.3em;
+            padding: 15px;
+
+        }
+        section{
+            width: 100%;
+            height: max-content;
+            background-color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .section{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background-color: transparent;
+        }
+        form{
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .forms{
+            width: 400px;
+            background-color: rgb(239, 243, 239);
+            padding: 20px;
+            text-align: center;
+            color: rgb(1, 32, 1);
+            border: 1px solid rgb(82, 82, 82);
+            border-radius: 10px;
+        }
+        .input-group{
+            width: 98%;
+        }
+        .input-group input{
+            width: 100%;
+            padding: 10px 10px;
+            border: 1px solid white;
+            border-radius: 5px;
+            background-color: rgb(1, 32, 1);
+            color: white;
+            margin-bottom: 10px;
+        }
+        .select-group select{
+            width: 102%;
+            padding: 10px 10px;
+            border: 1px solid white;
+            border-radius: 5px;
+            background-color: rgb(1, 32, 1);
+            color: white;
+            margin-bottom: 10px;
+        }
+        .input-group input::placeholder{
+            color: white;
+        }
+        .bg-button{
+            text-align: center;
+            width: 100px;
+            height: 30px;
+            font-weight: 700;
+            font-size: 0.7em;
+            background-color: rgb(1, 70, 1);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            box-shadow: 3px 3px 5px 1px rgb(8, 8, 8), -2px -2px 6px 3px rgb(95, 94, 94) inset,-1px -1px 2px 1px rgb(8, 8, 8);
+            transition: font-size 0.3s ease-in-out, padding 0.3s ease-in-out;
+        }
+        .bg-button:hover{
+            font-size: 0.6em;
+            background-color:rgba(22, 104, 2, 0.685) !important;
+        }
+        /* .form-btn-container{} */
+    </style>
+{% endblock %}
+{% block content %}
+<section>
+        <div class="section">
+            {% if msg != "" %}
+                <h2>{{ msg }}</h2>
+            {% endif %}
+                <form action="/register" method="post">
+                    {% csrf_token %}
+                        <div class="forms">
+                            <h3>Student Data</h3>
+                            <div class="input-group">
+                                <input type="text" name="name" placeholder="your name" required>
+                                <!-- <label for="name">Name</label> -->
+                            </div>
+                            <div class="input-group">
+                                <input type="email" name="email" placeholder="email" required>
+                                <!-- <label for="email">Email</label> -->
+                            </div>
+                            <div class="input-group">
+                                <input type="tel" name="phone" placeholder="your phone number: 080******56" required>
+                                <!-- <label for="phone">Phone</label> -->
+                            </div>
+                            <div class="input-group">
+                                <input type="text" name="gender" placeholder="gender: male/female" required>
+                                <!-- <label for="gender">Gender</label> -->
+                            </div>
+                            <div class="select-group">
+                                <!-- <label for="country">Country/Region</label> -->
+                                <select name="country" >
+                                    <option>Angola</option>
+                                    <option>China</option>
+                                    <option>United State of America</option>
+                                    <option>India</option>
+                                    <option>Japan</option>
+                                    <option>South Korea</option>
+                                    <option>Ghana</option>
+                                    <option>Brazil</option>
+                                    <option>Canada</option>
+                                    <option>United Kindom</option>
+                                    <option>Republic of Congo</option>
+                                    <option>Ethopia</option>
+                                    <option>Denmark</option>
+                                    <option>Purtugal</option>
+                                    <option>Spain</option>
+                                    <option selected>Nigeria</option>
+                                    <option>Greece</option>
+                                    <option>Nepal</option>
+                                    <option>Russia</option>
+                                    <option>France</option>
+                                    <option>Indonesia</option>
+                                    <option>New zealand</option>
+                                    <option>Chad</option>
+                                </select>
+                            </div>
+
+                            <div class="form-btn-container">
+                                <button id="next-2" class="bg-button" type="submit">Submit</button>
+                            </div>
+                        </div>
+        </form>
+
+        <form action="/processStaffData" method="post">
+            {% csrf_token %}
+            <div class="forms">
+                <h3>Staff Data</h3>
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="your full name" required>
+                    <!-- <label for="name">Name</label> -->
+                </div>
+                <div class="input-group">
+                    <input type="email" name="email" placeholder="email" required>
+                <!-- <label for="email">Email</label> -->
+                </div>
+               <div class="input-group">
+                    <input type="tel" name="phone" placeholder="your phone number: 080******56" required>
+                    <!-- <label for="phone">Phone</label> -->
+                </div>
+                <div class="input-group">
+                    <input type="text" name="staff_id" placeholder="Staff ID" required>
+                 <!-- <label for="gender">Gender</label> -->
+                 </div>
+                <div class="input-group">
+                    <input type="text" name="home_address" placeholder="home address" required>
+                 <!-- <label for="gender">Gender</label> -->
+                 </div>
+                <div class="input-group">
+                    <input type="text" name="designation" placeholder="Designation" required>
+                 <!-- <label for="gender">Gender</label> -->
+                 </div>
+                 <div class="form-btn-container">
+                     <button id="next-2" class="bg-button" type="submit">Submit</button>
+                </div>
+            </div>
+        </form>
+        </div>
+</section>
+{% endblock %}
